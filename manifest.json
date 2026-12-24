@@ -1,0 +1,10 @@
+{
+  "name": "Jelajah Harmoni — Media Interaktif Kelas III",
+  "short_name": "Jelajah Harmoni",
+  "description": "Media pembelajaran interaktif berbasis web tentang keberagaman agama di Indonesia untuk siswa kelas III SD.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFBF2",
+  "theme_color": "#0D9488",
+  "lang": "id"
+}
