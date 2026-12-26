@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowRight, Play, Sparkles, Volume2 } from 'lucide-react';
 import { RESPECT_SCENARIOS } from '../data/posts';
 import { RespectStorySvg } from '../components/Illustrations';
 import { NarrationBox } from '../components/NarrationBox';
@@ -44,8 +44,8 @@ export const Pos4Screen: React.FC<Pos4ScreenProps> = ({
             onClick={() => speakNarration(STORY_TEXT, audioEnabled)}
             className="min-h-13 px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg inline-flex items-center gap-2 cursor-pointer"
           >
-            <RotateCcw className="w-5 h-5" />
-            <span>Putar Ulang Cerita</span>
+            <Play className="w-5 h-5 fill-current" />
+            <span>Putar Cerita</span>
           </button>
         </div>
 
@@ -168,16 +168,31 @@ export const Pos4Screen: React.FC<Pos4ScreenProps> = ({
           <p className="font-display text-2xl font-bold text-slate-900">
             “Tidak mengganggu teman beribadah dan tetap bekerja sama adalah tanda anak Indonesia yang saling menghormati!”
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              playClickSfx(audioEnabled);
-              onBackToMap();
-            }}
-            className="min-h-14 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-xl cursor-pointer border-b-4 border-teal-800"
-          >
-            ⭐ Kembali ke Peta
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                speakNarration(
+                  'Tidak mengganggu teman beribadah dan tetap bekerja sama adalah tanda anak Indonesia yang saling menghormati!',
+                  audioEnabled
+                )
+              }
+              className="min-h-14 px-6 py-3 rounded-2xl bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-900 font-bold text-lg inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Volume2 className="w-5 h-5" />
+              <span>Dengar Pesan</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playClickSfx(audioEnabled);
+                onBackToMap();
+              }}
+              className="min-h-14 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-xl cursor-pointer border-b-4 border-teal-800"
+            >
+              ⭐ Kembali ke Peta
+            </button>
+          </div>
         </div>
       )}
     </div>

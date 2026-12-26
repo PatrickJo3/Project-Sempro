@@ -158,16 +158,31 @@ export const Pos1Screen: React.FC<Pos1ScreenProps> = ({
           <p className="font-display text-2xl font-bold text-slate-900">
             “Indonesia memiliki banyak agama, dan kita bersaudara sebagai sesama anak bangsa.”
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              playClickSfx(audioEnabled);
-              onBackToMap();
-            }}
-            className="min-h-14 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-xl cursor-pointer border-b-4 border-teal-800"
-          >
-            ⭐ Kembali ke Peta
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                speakNarration(
+                  'Indonesia memiliki banyak agama, dan kita bersaudara sebagai sesama anak bangsa.',
+                  audioEnabled
+                )
+              }
+              className="min-h-14 px-6 py-3 rounded-2xl bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-900 font-bold text-lg inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Volume2 className="w-5 h-5" />
+              <span>Dengar Pesan</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playClickSfx(audioEnabled);
+                onBackToMap();
+              }}
+              className="min-h-14 px-8 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-display font-bold text-xl cursor-pointer border-b-4 border-teal-800"
+            >
+              ⭐ Kembali ke Peta
+            </button>
+          </div>
         </div>
       )}
     </div>
